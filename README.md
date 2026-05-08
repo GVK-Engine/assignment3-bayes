@@ -1,7 +1,7 @@
-# 🤖 Assignment 3: Robot Localization — 3D Discrete Bayes Filter
-### RAS 598 · Mobile Robotics · Arizona State University · Spring 2026
+# 🤖 Assignment 3: Robot Localization - 3D Discrete Bayes Filter
+### RAS 598 · Mobile Robotics · Arizona State University 
 
-> A complete probabilistic localization system implementing a 3D Discrete Bayes Filter that estimates a robot pose (x, y, θ) in a known cave environment using only noisy odometry and landmark sightings — no ground truth used in the filter.
+> A complete probabilistic localization system implementing a 3D Discrete Bayes Filter that estimates a robot pose (x, y, θ) in a known cave environment using only noisy odometry and landmark sightings - no ground truth used in the filter.
 
 ---
 
@@ -99,7 +99,7 @@ ras598_assignment_3/
 
 ## 🧠 Technical Implementation
 
-### Task 1 — Initialize Belief
+### Task 1 - Initialize Belief
 
 ```python
 def initialize_belief(self, pose=None):
@@ -119,7 +119,7 @@ def initialize_belief(self, pose=None):
     self.belief /= np.sum(self.belief)  # normalize to sum = 1
 ```
 
-### Task 2 — Coordinate Mapping
+### Task 2 - Coordinate Mapping
 
 ```python
 def real_to_grid(self, x, y, theta_deg):
@@ -144,7 +144,7 @@ def grid_to_real(self):
 
 **Key insight:** Y axis is flipped because grid rows increase downward but world Y increases upward. This is the most common coordinate bug in grid localization.
 
-### Task 3 — Motion Model (Turn-Go-Turn)
+### Task 3 - Motion Model (Turn-Go-Turn)
 
 ```python
 def predict(self, curr_msg, last_msg):
@@ -171,7 +171,7 @@ def predict(self, curr_msg, last_msg):
     belief /= np.sum(belief)            # normalize
 ```
 
-### Task 4 — Measurement Model (Likelihood Field)
+### Task 4 - Measurement Model (Likelihood Field)
 
 ```python
 def update_measurement(self, landmark_id, meas_range, meas_bearing):
@@ -191,7 +191,7 @@ def update_measurement(self, landmark_id, meas_range, meas_bearing):
     self.belief /= np.sum(self.belief)   # normalize to sum = 1
 ```
 
-### Task 5 — Fiducial Callback
+### Task 5 - Fiducial Callback
 
 ```python
 def _fiducial_callback(self, msg):
@@ -244,32 +244,32 @@ After a single range measurement to a landmark, the belief distribution forms a 
 
 ## 🚀 How to Run
 
-**One-time setup — add middleware to bashrc:**
+**One-time setup - add middleware to bashrc:**
 ```bash
 echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
 source ~/.bashrc
 ```
 
-**Terminal 1 — Stage Simulator:**
+**Terminal 1 - Stage Simulator:**
 ```bash
 source ~/ros2_ws/install/setup.bash
 QT_QPA_PLATFORM=wayland ros2 launch stage_ros2 demo.launch.py world:=cave use_stamped_velocity:=false
 ```
 
-**Terminal 2 — Bayes Filter Node:**
+**Terminal 2 - Bayes Filter Node:**
 ```bash
 source ~/ros2_ws/install/setup.bash
 cd ~/ros2_ws/src/ras598_assignment_3
 python3 bayes_filter.py
 ```
 
-**Terminal 3 — RViz:**
+**Terminal 3 - RViz:**
 ```bash
 source ~/ros2_ws/install/setup.bash
 rviz2 -d ~/ros2_ws/src/ras598_assignment_3/bayes.rviz
 ```
 
-**Terminal 4 — Keyboard Teleop:**
+**Terminal 4 - Keyboard Teleop:**
 ```bash
 source ~/ros2_ws/install/setup.bash
 ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args --remap cmd_vel:=/cmd_vel
@@ -279,7 +279,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args --remap cmd_vel:
 
 ---
 
-## 🏆 Grading Rubric
+##  Grading Rubric
 
 | Criteria | Points | Status | Evidence |
 |----------|--------|--------|----------|
@@ -296,4 +296,4 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args --remap cmd_vel:
 
 **Vamshikrishna Gadde**
 MS Robotics and Autonomous Systems Engineering
-Arizona State University · Spring 2026
+Arizona State University 
